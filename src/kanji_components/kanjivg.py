@@ -97,3 +97,62 @@ class ComponentTargets:
             positioned_targets=self.positioned_targets,
             stroke_counts=np.array(self.stroke_counts),
         )
+
+
+REGIONS = ["left", "right", "top", "bottom", "kamae", "kamaec", "tare", "tarec", "nyo", "nyoc"]
+POSITION_TO_REGION = {
+    **{region: region for region in REGIONS},
+    "⿵A": "kamae", "⿶1": "kamae",                     # outer frames open at the bottom / top
+    "⿵B": "kamaec", "⿶2": "kamaec", "middle": "kamaec",  # their contents; 9 occurrences in ETL9B
+}
+
+
+class RegionComponentTargets:
+    """Label rule B for a region-based position head.
+
+    nested_vocabulary: components (any depth) in >= min_document_frequency characters.
+    positioned: every top-level component that is in the nested vocabulary, times every region in
+    REGIONS. A pair is positive when KanjiVG places the component at a position mapped to that
+    region, however rare the pair is. Top-level components without a position ("none") get no
+    positioned label; their presence is covered by the nested targets.
+    positioned targets are stored flattened, component-major: column = component * len(REGIONS) + region.
+    """
+
+    def __init__(self, characters, min_document_frequency=2, kanjivg_dir=KANJIVG_DIR):
+        self.characters = list(characters)
+        self.nested_sets, self.main_pairs, self.stroke_counts = [], [], []
+        for character in self.characters:
+            group = root_group(character, kanjivg_dir)
+            self.nested_sets.append(nested_components(group))
+            self.main_pairs.append(main_components(group))
+            self.stroke_counts.append(stroke_count(group))
+        self.nested_vocabulary = ComponentTargets._vocabulary(self.nested_sets, min_document_frequency)
+        self.nested_targets = ComponentTargets._multi_hot(self.nested_sets, self.nested_vocabulary)
+        nested = set(self.nested_vocabulary)
+        top_level_frequency = Counter(element for pairs in self.main_pairs for element in {e for e, _ in pairs})
+        self.positioned_components = sorted((element for element in top_level_frequency if element in nested),
+                                            key=lambda element: (-top_level_frequency[element], element))
+        self.regions = list(REGIONS)
+        self.positioned_vocabulary = [f"{component}@{region}" for component in self.positioned_components
+                                      for region in self.regions]
+        component_index = {component: index for index, component in enumerate(self.positioned_components)}
+        region_index = {region: index for index, region in enumerate(self.regions)}
+        self.positioned_targets = np.zeros((len(self.characters), len(self.positioned_vocabulary)), dtype=np.float32)
+        for row, pairs in enumerate(self.main_pairs):
+            for element, position in pairs:
+                if element in component_index and position in POSITION_TO_REGION:
+                    column = component_index[element] * len(self.regions) + region_index[POSITION_TO_REGION[position]]
+                    self.positioned_targets[row, column] = 1.0
+
+    def save(self, path):
+        np.savez_compressed(
+            path,
+            characters=np.array(self.characters),
+            nested_vocabulary=np.array(self.nested_vocabulary),
+            positioned_vocabulary=np.array(self.positioned_vocabulary),
+            positioned_components=np.array(self.positioned_components),
+            positioned_regions=np.array(self.regions),
+            nested_targets=self.nested_targets,
+            positioned_targets=self.positioned_targets,
+            stroke_counts=np.array(self.stroke_counts),
+        )

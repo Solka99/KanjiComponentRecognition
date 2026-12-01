@@ -42,6 +42,7 @@ def provenance(input_files=()):
         "created": datetime.now().isoformat(timespec="seconds"),
         "command": " ".join(sys.argv),
         "git_commit": _git("rev-parse", "HEAD"),
+        "code_version": Path("CODE_VERSION.txt").read_text().strip() if Path("CODE_VERSION.txt").exists() else None,
         "git_uncommitted_changes": None if uncommitted is None else bool(uncommitted),
         "inputs": {str(path): file_sha256(path) for path in input_files},
         "hardware": torch.cuda.get_device_name(0) if torch.cuda.is_available() else _cpu_name(),

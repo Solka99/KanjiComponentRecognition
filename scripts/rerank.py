@@ -24,12 +24,15 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--source-dir", default="results/E01_baseline_vs_components", help="folder with the runs")
 parser.add_argument("--output-dir", default="results/E03_rerank")
 parser.add_argument("--targets", default="data/component_targets_df5.npz")
+parser.add_argument("--samples-per-class", type=int, nargs="+", default=[5, 20, 200],
+                    help="which runs to re-rank: 5 -> multitask_5, 20 -> multitask_20, 200 -> multitask_all")
 arguments = parser.parse_args()
 
-RUNS = {5: "multitask_5", 20: "multitask_20", 200: "multitask_all"}
+RUNS = {size: run for size, run in {5: "multitask_5", 20: "multitask_20", 200: "multitask_all"}.items()
+        if size in arguments.samples_per_class}
 WEIGHTS = [0.0, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0]
 PROBABILITY_FLOOR = 1e-4
-CHUNK = 10000
+CHUNK = 2000
 SOURCE_DIR = Path(arguments.source_dir)
 OUTPUT_DIR = Path(arguments.output_dir)
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)

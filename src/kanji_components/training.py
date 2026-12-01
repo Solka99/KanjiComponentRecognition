@@ -27,6 +27,50 @@ class GlyphDataset(Dataset):
         return tensor, int(self.labels[index])
 
 
+def roll_batch(images, generator):
+    """Circular shift of every image by its own random (dy, dx) in [-PAD, PAD], like np.roll."""
+    batch, height, width = images.shape
+    shifts = torch.randint(-PAD, PAD + 1, (batch, 2), device=images.device, generator=generator)
+    rows = (torch.arange(height, device=images.device)[None, :] - shifts[:, :1]) % height
+    columns = (torch.arange(width, device=images.device)[None, :] - shifts[:, 1:]) % width
+    batch_index = torch.arange(batch, device=images.device)[:, None, None]
+    return images[batch_index, rows[:, :, None], columns[:, None, :]]
+
+
+class DeviceBatches:
+    """GPU input path: the selected images live on the device; batches are gathered and shifted there.
+
+    Same augmentation as GlyphDataset (random circular shift up to PAD px) but drawn from a torch
+    generator, so the augmented samples differ from the CPU DataLoader path. Yields
+    (float images B x 1 x 64 x 64, int64 labels) already on the device.
+    """
+
+    def __init__(self, images, labels, indices, batch_size, device, shuffle=False, augment=False,
+                 drop_last=False, seed=0):
+        self.images = torch.from_numpy(np.ascontiguousarray(images[indices])).to(device)
+        self.labels = torch.from_numpy(labels[indices].astype(np.int64)).to(device)
+        self.batch_size, self.shuffle, self.augment, self.drop_last = batch_size, shuffle, augment, drop_last
+        self.generator = torch.Generator(device=device).manual_seed(seed)
+
+    def __len__(self):
+        count = len(self.labels)
+        return count // self.batch_size if self.drop_last else -(-count // self.batch_size)
+
+    def __iter__(self):
+        count = len(self.labels)
+        device = self.labels.device
+        order = (torch.randperm(count, device=device, generator=self.generator) if self.shuffle
+                 else torch.arange(count, device=device))
+        for start in range(0, count, self.batch_size):
+            batch = order[start:start + self.batch_size]
+            if self.drop_last and len(batch) < self.batch_size:
+                break
+            images = self.images[batch]
+            if self.augment:
+                images = roll_batch(images, self.generator)
+            yield images.float().unsqueeze(1), self.labels[batch]
+
+
 class MultiTaskLoss(nn.Module):
     """Cross-entropy on characters plus BCE on each component head, targets looked up from the class index.
 
@@ -60,17 +104,20 @@ class MultiTaskLoss(nn.Module):
 def evaluate(model, loader, component_targets):
     """Top-1/top-5 character accuracy plus micro and macro F1 at 0.5 for every component head."""
     model.eval()
+    device = next(model.parameters()).device
+    target_tensors = {name: torch.from_numpy(targets).to(device) for name, targets in component_targets.items()}
     correct_top1, correct_top5, total = 0, 0, 0
     true_positive, predicted_positive, actual_positive = {}, {}, {}
     for images, labels in loader:
+        images, labels = images.to(device), labels.to(device)
         outputs = model(images)
         top5 = outputs["character"].topk(5, dim=1).indices
         correct_top1 += (top5[:, 0] == labels).sum().item()
         correct_top5 += (top5 == labels[:, None]).any(dim=1).sum().item()
         total += len(labels)
-        for name, targets in component_targets.items():
+        for name, targets in target_tensors.items():
             predicted = outputs[name] > 0
-            actual = torch.from_numpy(targets)[labels] > 0.5
+            actual = targets[labels] > 0.5
             true_positive[name] = true_positive.get(name, 0) + (predicted & actual).sum(0)
             predicted_positive[name] = predicted_positive.get(name, 0) + predicted.sum(0)
             actual_positive[name] = actual_positive.get(name, 0) + actual.sum(0)

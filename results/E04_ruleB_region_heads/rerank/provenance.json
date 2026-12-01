@@ -1,0 +1,15 @@
+{
+ "created": "2026-11-30T16:53:22",
+ "command": "scripts/rerank.py --source-dir results/E04_ruleB_region_heads --output-dir results/E04_ruleB_region_heads/rerank --targets data/component_targets_ruleB_regions.npz --samples-per-class 200",
+ "git_commit": null,
+ "code_version": "base commit ebfe2895 (branch restructure-repo); uncommitted changes in src/ and scripts/: sha256 d26aa9f2e464b568; packaged 2026-11-30 17:45:13",
+ "git_uncommitted_changes": null,
+ "inputs": {
+  "data/component_targets_ruleB_regions.npz": "e3db7155e3d0ee974855740e162fc632a7e2cbd4a33d18ba2718b9bcfabe83a4",
+  "results/E04_ruleB_region_heads/multitask_all/validation_predictions.npz": "4238c7e17320a48ee02bc1da2c430175b563d65c73e75cb10619c432e818ef91",
+  "results/E04_ruleB_region_heads/multitask_all/test_predictions.npz": "d5859ff580a5fc9068cb8d1c85b9391dc9f3e0cb43c87709e802017f05581813"
+ },
+ "hardware": "Tesla T4",
+ "python": "3.13.16",
+ "torch": "2.11.0+cu130"
+}

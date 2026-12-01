@@ -1,0 +1,13 @@
+{
+ "created": "2026-11-22T17:52:31",
+ "command": "scripts/zero_shot.py --results-dir results/E04_ruleB_region_heads --name heldout_multitask --targets data/component_targets_ruleB_regions.npz",
+ "git_commit": "ebfe28955a5a37af519fa2e2259dc62ef71435fe",
+ "git_uncommitted_changes": true,
+ "inputs": {
+  "data/component_targets_ruleB_regions.npz": "e3db7155e3d0ee974855740e162fc632a7e2cbd4a33d18ba2718b9bcfabe83a4",
+  "data/heldout_characters.txt": "0335021b6346188ad726300b52677f11aeba204b33487cd2cdba28cd0a65c189"
+ },
+ "hardware": "Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz",
+ "python": "3.12.3",
+ "torch": "2.15.0+cpu"
+}

@@ -1,0 +1,51 @@
+{
+ "heldout_characters": 300,
+ "components_within_heldout": {
+  "top1": 0.636940547762191,
+  "top5": 0.7884101536406145,
+  "images": 5988
+ },
+ "components_within_all": {
+  "top1": 0.47344689378757515,
+  "top5": 0.6621576486305946,
+  "images": 5988
+ },
+ "character_head_on_heldout": {
+  "top1": 0.0,
+  "top5": 0.0,
+  "images": 5988
+ },
+ "components_within_all_on_seen": {
+  "top1": 0.8108340184525441,
+  "top5": 0.9107883438384946,
+  "images": 54735
+ },
+ "character_head_on_seen": {
+  "top1": 0.992801680825797,
+  "top5": 0.9994153649401663,
+  "images": 54735
+ },
+ "chance_within_heldout_top1": 0.0033333333333333335,
+ "labels_used_in_matching": {
+  "nested": 726,
+  "positioned": 6740
+ },
+ "labels_total": {
+  "nested": 726,
+  "positioned": 6930
+ },
+ "unseen_pair_detection": {
+  "pair_seen_in_training": {
+   "positive_image_pairs": 9928,
+   "distinct_pairs": 190,
+   "recall_at_0.5": 0.6449435938759065,
+   "median_probability": 0.7705078125
+  },
+  "pair_never_in_training": {
+   "positive_image_pairs": 148,
+   "distinct_pairs": 7,
+   "recall_at_0.5": 0.08783783783783784,
+   "median_probability": 0.0
+  }
+ }
+}
