@@ -1,0 +1,19 @@
+{
+  "id": "alasol/kanji-e06-shape-labels",
+  "title": "kanji-e06-shape-labels",
+  "code_file": "run.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "machine_shape": "",
+  "dataset_sources": [
+    "alasol/kanji-data",
+    "alasol/kanji-code"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

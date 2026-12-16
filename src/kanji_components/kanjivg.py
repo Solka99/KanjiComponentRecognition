@@ -47,6 +47,46 @@ def nested_components(group):
     return elements
 
 
+def nested_occurrences(group):
+    """(element, kvg:original or None) for every labelled group below the root, split parts once."""
+    occurrences = []
+    for descendant in group.iter(SVG_GROUP_TAG):
+        if descendant is group or descendant.get(KVG + "element") is None:
+            continue
+        if descendant.get(KVG + "part") not in (None, "1"):
+            continue
+        occurrences.append((descendant.get(KVG + "element"), descendant.get(KVG + "original")))
+    return occurrences
+
+
+def shape_label_sets(occurrences_per_character, min_document_frequency):
+    """Shape-only nested labels (E06): a component is labelled with the shape that is drawn (氵),
+    not also with its kvg:original (水). A variant shape in fewer than min_document_frequency
+    characters could not get a label of its own, so it keeps the original's label instead.
+    Returns the label sets and the sorted (shape, original) links that were dropped from the labels."""
+    shape_frequency = Counter(shape for occurrences in occurrences_per_character
+                              for shape in {shape for shape, _ in occurrences})
+    label_sets, links = [], set()
+    for occurrences in occurrences_per_character:
+        labels = set()
+        for shape, original in occurrences:
+            rare = shape_frequency[shape] < min_document_frequency
+            labels.add(original if original and rare else shape)
+            if original and not rare and original != shape:
+                links.add((shape, original))
+        label_sets.append(labels)
+    return label_sets, sorted(links)
+
+
+VARIANT_LABEL_RULES = ["both", "shape"]
+
+
+def nested_label_sets(groups, variant_labels, min_document_frequency):
+    if variant_labels == "both":
+        return [nested_components(group) for group in groups], []
+    return shape_label_sets([nested_occurrences(group) for group in groups], min_document_frequency)
+
+
 def stroke_count(group):
     return sum(1 for _ in group.iter(SVG_PATH_TAG))
 
@@ -96,7 +136,15 @@ class ComponentTargets:
             nested_targets=self.nested_targets,
             positioned_targets=self.positioned_targets,
             stroke_counts=np.array(self.stroke_counts),
+            **self._variant_link_arrays(),
         )
+
+    def _variant_link_arrays(self):
+        """Lookup table shape -> original (氵 -> 水), stored only by the shape-only rule."""
+        if self.variant_labels == "both":
+            return {}
+        return {"variant_shapes": np.array([shape for shape, _ in self.variant_links]),
+                "variant_originals": np.array([original for _, original in self.variant_links])}
 
 
 REGIONS = ["left", "right", "top", "bottom", "kamae", "kamaec", "tare", "tarec", "nyo", "nyoc"]
@@ -116,19 +164,32 @@ class RegionComponentTargets:
     region, however rare the pair is. Top-level components without a position ("none") get no
     positioned label; their presence is covered by the nested targets.
     positioned targets are stored flattened, component-major: column = component * len(REGIONS) + region.
+    variant_labels: "both" labels a variant shape and its kvg:original (氵 and 水, E04); "shape"
+    labels only the drawn shape and stores the shape -> original links as a lookup table (E06).
+    self_label: a character that is itself in the nested vocabulary is also labelled with itself
+    (水 -> 水), so it no longer contradicts the kanji that contain it (E07). The vocabulary is
+    fixed before the self-labels are added, so it is the same as without them.
+    nested_position_threshold: None keeps positions for top-level parts only (E04-E07); a number
+    adds positions computed from stroke coordinates for nested parts (E09).
     """
 
-    def __init__(self, characters, min_document_frequency=2, kanjivg_dir=KANJIVG_DIR):
+    def __init__(self, characters, min_document_frequency=2, kanjivg_dir=KANJIVG_DIR, variant_labels="both",
+                 self_label=False, nested_position_threshold=None, nested_position_max_halves=2):
         self.characters = list(characters)
-        self.nested_sets, self.main_pairs, self.stroke_counts = [], [], []
-        for character in self.characters:
-            group = root_group(character, kanjivg_dir)
-            self.nested_sets.append(nested_components(group))
-            self.main_pairs.append(main_components(group))
-            self.stroke_counts.append(stroke_count(group))
+        self.variant_labels = variant_labels
+        self.self_label = self_label
+        groups = [root_group(character, kanjivg_dir) for character in self.characters]
+        self.nested_sets, self.variant_links = nested_label_sets(groups, variant_labels, min_document_frequency)
+        self.main_pairs = [main_components(group) for group in groups]
+        self.stroke_counts = [stroke_count(group) for group in groups]
         self.nested_vocabulary = ComponentTargets._vocabulary(self.nested_sets, min_document_frequency)
-        self.nested_targets = ComponentTargets._multi_hot(self.nested_sets, self.nested_vocabulary)
         nested = set(self.nested_vocabulary)
+        self.self_labelled_characters = [character for character in self.characters
+                                         if self_label and character in nested]
+        if self_label:
+            self.nested_sets = [labels | {character} if character in nested else labels
+                                for character, labels in zip(self.characters, self.nested_sets)]
+        self.nested_targets = ComponentTargets._multi_hot(self.nested_sets, self.nested_vocabulary)
         top_level_frequency = Counter(element for pairs in self.main_pairs for element in {e for e, _ in pairs})
         self.positioned_components = sorted((element for element in top_level_frequency if element in nested),
                                             key=lambda element: (-top_level_frequency[element], element))
@@ -143,6 +204,26 @@ class RegionComponentTargets:
                 if element in component_index and position in POSITION_TO_REGION:
                     column = component_index[element] * len(self.regions) + region_index[POSITION_TO_REGION[position]]
                     self.positioned_targets[row, column] = 1.0
+        self.nested_position_threshold = nested_position_threshold
+        self.nested_position_labels = 0
+        if nested_position_threshold is not None:
+            self._add_computed_nested_positions(component_index, region_index, nested_position_threshold,
+                                                nested_position_max_halves)
+
+    def _add_computed_nested_positions(self, component_index, region_index, threshold, max_halves):
+        """E09: nested parts get the halves that hold at least `threshold` of their stroke length
+        (the strongest `max_halves` of them). Top-level labels stay as KanjiVG gives them."""
+        from .geometry import HALVES, character_parts
+        for row, character in enumerate(self.characters):
+            for part in character_parts(character):
+                if part.top_level or part.element not in component_index:
+                    continue
+                halves = sorted((half for half in HALVES if part.half_shares[half] >= threshold),
+                                key=lambda half: -part.half_shares[half])[:max_halves]
+                for half in halves:
+                    column = component_index[part.element] * len(self.regions) + region_index[half]
+                    self.nested_position_labels += int(self.positioned_targets[row, column] == 0.0)
+                    self.positioned_targets[row, column] = 1.0
 
     def save(self, path):
         np.savez_compressed(
@@ -155,4 +236,12 @@ class RegionComponentTargets:
             nested_targets=self.nested_targets,
             positioned_targets=self.positioned_targets,
             stroke_counts=np.array(self.stroke_counts),
+            **self._variant_link_arrays(),
         )
+
+    def _variant_link_arrays(self):
+        """Lookup table shape -> original (氵 -> 水), stored only by the shape-only rule."""
+        if self.variant_labels == "both":
+            return {}
+        return {"variant_shapes": np.array([shape for shape, _ in self.variant_links]),
+                "variant_originals": np.array([original for _, original in self.variant_links])}

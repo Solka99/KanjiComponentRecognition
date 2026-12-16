@@ -1,0 +1,14 @@
+{
+ "created": "2026-12-16T00:04:00",
+ "command": "scripts/compare_positions.py --font /home/alicja/kaggle_upload/kanji-data/NotoSansCJK-Regular.ttc",
+ "git_commit": "72d7099bca70cf14125789a49fc6d5ba448fcbef",
+ "code_version": null,
+ "git_uncommitted_changes": true,
+ "inputs": {
+  "data/component_targets_ruleB_shape_self.npz": "36d3a5b836ab1adeda61aba7f12e9f9bcfc56af4030fbe4d94553eb12e5f41c8",
+  "data/heldout_characters.txt": "0335021b6346188ad726300b52677f11aeba204b33487cd2cdba28cd0a65c189"
+ },
+ "hardware": "Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz",
+ "python": "3.12.3",
+ "torch": "2.15.0+cpu"
+}

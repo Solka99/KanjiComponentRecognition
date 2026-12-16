@@ -1,0 +1,162 @@
+{
+ "name": "single60_multitask_all",
+ "arguments": {
+  "name": "single60_multitask_all",
+  "samples_per_class": null,
+  "components": [
+   "nested",
+   "positioned"
+  ],
+  "component_weight": 1.0,
+  "position_head": "regions",
+  "epochs": 8,
+  "batch_size": 256,
+  "learning_rate": 0.002,
+  "width": 16,
+  "threads": 6,
+  "device": "auto",
+  "loader": "auto",
+  "seed": 0,
+  "validation_subset": 15000,
+  "results_dir": "results/E09_nested_positions",
+  "targets": "data/component_targets_ruleB_shape_self_nested60single.npz",
+  "exclude_characters": null
+ },
+ "train_samples": 485760,
+ "best_validation_subset_top1": 0.9909333333333333,
+ "validation": {
+  "top1": 0.9919956519590889,
+  "top5": 0.9992423868109426,
+  "nested_f1_micro": 0.5394637584686279,
+  "nested_f1_macro": 0.7689201831817627,
+  "positioned_f1_micro": 0.39534690976142883,
+  "positioned_f1_macro": 0.5561190843582153
+ },
+ "test": {
+  "top1": 0.9927539811932875,
+  "top5": 0.9994565485894966,
+  "nested_f1_micro": 0.5421000123023987,
+  "nested_f1_macro": 0.7719656825065613,
+  "positioned_f1_micro": 0.39632323384284973,
+  "positioned_f1_macro": 0.5597617626190186
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "seconds": 41,
+   "train_loss_character": 4.8668,
+   "train_loss_nested": 0.2582,
+   "train_loss_positioned": 0.1196,
+   "validation_top1": 0.8854,
+   "validation_top5": 0.9885,
+   "validation_nested_f1_micro": 0.3463,
+   "validation_nested_f1_macro": 0.4513,
+   "validation_positioned_f1_micro": 0.1841,
+   "validation_positioned_f1_macro": 0.0831
+  },
+  {
+   "epoch": 2,
+   "seconds": 39,
+   "train_loss_character": 0.3174,
+   "train_loss_nested": 0.1037,
+   "train_loss_positioned": 0.0235,
+   "validation_top1": 0.9615,
+   "validation_top5": 0.9971,
+   "validation_nested_f1_micro": 0.4171,
+   "validation_nested_f1_macro": 0.5988,
+   "validation_positioned_f1_micro": 0.3126,
+   "validation_positioned_f1_macro": 0.3985
+  },
+  {
+   "epoch": 3,
+   "seconds": 39,
+   "train_loss_character": 0.168,
+   "train_loss_nested": 0.0902,
+   "train_loss_positioned": 0.0182,
+   "validation_top1": 0.9719,
+   "validation_top5": 0.9981,
+   "validation_nested_f1_micro": 0.4494,
+   "validation_nested_f1_macro": 0.6617,
+   "validation_positioned_f1_micro": 0.3441,
+   "validation_positioned_f1_macro": 0.4604
+  },
+  {
+   "epoch": 4,
+   "seconds": 39,
+   "train_loss_character": 0.1181,
+   "train_loss_nested": 0.0827,
+   "train_loss_positioned": 0.0159,
+   "validation_top1": 0.9814,
+   "validation_top5": 0.9987,
+   "validation_nested_f1_micro": 0.4871,
+   "validation_nested_f1_macro": 0.702,
+   "validation_positioned_f1_micro": 0.3643,
+   "validation_positioned_f1_macro": 0.4965
+  },
+  {
+   "epoch": 5,
+   "seconds": 39,
+   "train_loss_character": 0.0811,
+   "train_loss_nested": 0.0765,
+   "train_loss_positioned": 0.0144,
+   "validation_top1": 0.9859,
+   "validation_top5": 0.9987,
+   "validation_nested_f1_micro": 0.5022,
+   "validation_nested_f1_macro": 0.7227,
+   "validation_positioned_f1_micro": 0.3764,
+   "validation_positioned_f1_macro": 0.5165
+  },
+  {
+   "epoch": 6,
+   "seconds": 39,
+   "train_loss_character": 0.0581,
+   "train_loss_nested": 0.0717,
+   "train_loss_positioned": 0.0135,
+   "validation_top1": 0.9882,
+   "validation_top5": 0.9991,
+   "validation_nested_f1_micro": 0.5277,
+   "validation_nested_f1_macro": 0.7495,
+   "validation_positioned_f1_micro": 0.3868,
+   "validation_positioned_f1_macro": 0.5418
+  },
+  {
+   "epoch": 7,
+   "seconds": 39,
+   "train_loss_character": 0.043,
+   "train_loss_nested": 0.0682,
+   "train_loss_positioned": 0.0129,
+   "validation_top1": 0.9902,
+   "validation_top5": 0.9991,
+   "validation_nested_f1_micro": 0.5358,
+   "validation_nested_f1_macro": 0.7641,
+   "validation_positioned_f1_micro": 0.3916,
+   "validation_positioned_f1_macro": 0.5493
+  },
+  {
+   "epoch": 8,
+   "seconds": 39,
+   "train_loss_character": 0.036,
+   "train_loss_nested": 0.0666,
+   "train_loss_positioned": 0.0126,
+   "validation_top1": 0.9909,
+   "validation_top5": 0.9991,
+   "validation_nested_f1_micro": 0.5384,
+   "validation_nested_f1_macro": 0.7669,
+   "validation_positioned_f1_micro": 0.394,
+   "validation_positioned_f1_macro": 0.553
+  }
+ ],
+ "provenance": {
+  "created": "2026-12-15T23:35:05",
+  "command": "scripts/train.py --results-dir results/E09_nested_positions --name single60_multitask_all --epochs 8 --components nested positioned --position-head regions --targets data/component_targets_ruleB_shape_self_nested60single.npz",
+  "git_commit": null,
+  "code_version": "base commit 72d7099b (branch experiment-use-components-with-at-least-2-characters); uncommitted changes in src/ and scripts/: sha256 09bbf2c121ab6dc8; packaged 2026-12-16 00:09:28",
+  "git_uncommitted_changes": null,
+  "inputs": {
+   "data/component_targets_ruleB_shape_self_nested60single.npz": "8ddd1b6e6f0c66def1c997bc44590d84a3179e9577424c04f9da7885e40d2bfe"
+  },
+  "hardware": "Tesla T4",
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "created": "2026-12-15T18:35:32",
+ "command": "scripts/zero_shot.py --results-dir results/E06_shape_labels --name heldout_multitask --targets data/component_targets_ruleB_shape.npz",
+ "git_commit": null,
+ "code_version": "base commit 72d7099b (branch experiment-use-components-with-at-least-2-characters); uncommitted changes in src/ and scripts/: sha256 b324d7c0c89d8c37; packaged 2026-12-15 19:26:53",
+ "git_uncommitted_changes": null,
+ "inputs": {
+  "data/component_targets_ruleB_shape.npz": "278ba1b5e6083c28359c17115c854b7eb3a03d2c02e6c9ee6a91cf60fa3373a3",
+  "data/heldout_characters.txt": "0335021b6346188ad726300b52677f11aeba204b33487cd2cdba28cd0a65c189"
+ },
+ "hardware": "Tesla T4",
+ "python": "3.13.16",
+ "torch": "2.11.0+cu130"
+}

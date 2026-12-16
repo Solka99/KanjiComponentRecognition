@@ -1,0 +1,184 @@
+{
+ "reference": {
+  "errors": 411,
+  "zero_shot": {
+   "components_within_heldout": {
+    "top1": 0.6935537742150969,
+    "top5": 0.8461923847695391,
+    "images": 5988
+   },
+   "components_within_all": {
+    "top1": 0.4953239812959252,
+    "top5": 0.6746826987307949,
+    "images": 5988
+   },
+   "components_within_all_on_seen": {
+    "top1": 0.863359824609482,
+    "top5": 0.9578149264638713,
+    "images": 54735
+   }
+  }
+ },
+ "two halves, threshold 0.8": {
+  "position_labels_added_for_nested_parts": 10218,
+  "errors": 416,
+  "vs_baseline": {
+   "fixed": 248,
+   "broken": 199,
+   "mcnemar_p_value": 0.023081256520115497
+  },
+  "vs_reference": {
+   "fixed": 155,
+   "broken": 160,
+   "mcnemar_p_value": 0.8217322072208753
+  },
+  "full_data_run_test_images": {
+   "nested_positions_claimed": {
+    "reference": 0.038035562419965,
+    "E09": 0.753052327002219
+   },
+   "top_level_positions_claimed": {
+    "reference": 0.8751095662687018,
+    "E09": 0.863231071482545
+   },
+   "claims_that_are_true_under_new_labels": {
+    "reference": 0.41862841370524695,
+    "E09": 0.2851113674471703
+   }
+  },
+  "heldout_run_heldout_images": {
+   "nested_positions_claimed": {
+    "reference": 0.032562799685106995,
+    "E09": 0.691118585844128
+   },
+   "top_level_positions_claimed": {
+    "reference": 0.6505940594059406,
+    "E09": 0.7343564356435643
+   }
+  },
+  "zero_shot": {
+   "components_within_heldout": {
+    "top1": 0.6893787575150301,
+    "top5": 0.8608884435537743,
+    "images": 5988
+   },
+   "components_within_all": {
+    "top1": 0.46910487641950566,
+    "top5": 0.6831997327989312,
+    "images": 5988
+   },
+   "components_within_all_on_seen": {
+    "top1": 0.8016442861057824,
+    "top5": 0.9329131268840778,
+    "images": 54735
+   }
+  },
+  "zero_shot_paired_vs_reference": {
+   "rank_within_heldout": {
+    "fixed": 448,
+    "broken": 473,
+    "mcnemar_p_value": 0.42906072606158646
+   },
+   "rank_within_all": {
+    "fixed": 479,
+    "broken": 636,
+    "mcnemar_p_value": 2.8805949419070048e-06
+   }
+  },
+  "unseen_pair_detection": {
+   "pair_seen_in_training": {
+    "positive_image_pairs": 23976,
+    "distinct_pairs": 319,
+    "recall_at_0.5": 0.7121287954621288,
+    "median_probability": 0.749267578125
+   },
+   "pair_never_in_training": {
+    "positive_image_pairs": 97,
+    "distinct_pairs": 5,
+    "recall_at_0.5": 0.0,
+    "median_probability": 0.00018084049224853516
+   }
+  }
+ },
+ "one half, threshold 0.6": {
+  "position_labels_added_for_nested_parts": 8037,
+  "errors": 440,
+  "vs_baseline": {
+   "fixed": 242,
+   "broken": 217,
+   "mcnemar_p_value": 0.262596422854556
+  },
+  "vs_reference": {
+   "fixed": 152,
+   "broken": 181,
+   "mcnemar_p_value": 0.12480578831033141
+  },
+  "full_data_run_test_images": {
+   "nested_positions_claimed": {
+    "reference": 0.046958271736834915,
+    "E09": 0.7003118128625911
+   },
+   "top_level_positions_claimed": {
+    "reference": 0.8751095662687018,
+    "E09": 0.8638154249156214
+   },
+   "claims_that_are_true_under_new_labels": {
+    "reference": 0.4176464343533533,
+    "E09": 0.2676458214220218
+   }
+  },
+  "heldout_run_heldout_images": {
+   "nested_positions_claimed": {
+    "reference": 0.03819151923616962,
+    "E09": 0.6418609004961153
+   },
+   "top_level_positions_claimed": {
+    "reference": 0.6505940594059406,
+    "E09": 0.7435643564356436
+   }
+  },
+  "zero_shot": {
+   "components_within_heldout": {
+    "top1": 0.7044088176352705,
+    "top5": 0.8729124916499666,
+    "images": 5988
+   },
+   "components_within_all": {
+    "top1": 0.47511690046760185,
+    "top5": 0.6962257849031396,
+    "images": 5988
+   },
+   "components_within_all_on_seen": {
+    "top1": 0.804019366036357,
+    "top5": 0.9335891111720106,
+    "images": 54735
+   }
+  },
+  "zero_shot_paired_vs_reference": {
+   "rank_within_heldout": {
+    "fixed": 451,
+    "broken": 386,
+    "mcnemar_p_value": 0.026896075751869582
+   },
+   "rank_within_all": {
+    "fixed": 445,
+    "broken": 566,
+    "mcnemar_p_value": 0.00015798274985918208
+   }
+  },
+  "unseen_pair_detection": {
+   "pair_seen_in_training": {
+    "positive_image_pairs": 20686,
+    "distinct_pairs": 301,
+    "recall_at_0.5": 0.6945276998936479,
+    "median_probability": 0.73388671875
+   },
+   "pair_never_in_training": {
+    "positive_image_pairs": 97,
+    "distinct_pairs": 5,
+    "recall_at_0.5": 0.0,
+    "median_probability": 0.00020444393157958984
+   }
+  }
+ }
+}

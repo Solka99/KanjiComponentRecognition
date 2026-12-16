@@ -1,0 +1,15 @@
+{
+ "created": "2026-12-15T23:36:37",
+ "command": "scripts/rerank.py --source-dir results/E09_nested_positions --output-dir results/E09_nested_positions/rerank --targets data/component_targets_ruleB_shape_self_nested80.npz --samples-per-class 200",
+ "git_commit": null,
+ "code_version": "base commit 72d7099b (branch experiment-use-components-with-at-least-2-characters); uncommitted changes in src/ and scripts/: sha256 09bbf2c121ab6dc8; packaged 2026-12-16 00:09:28",
+ "git_uncommitted_changes": null,
+ "inputs": {
+  "data/component_targets_ruleB_shape_self_nested80.npz": "f17e2ae3296fcc081faf31138da00331c54e5cffbc359caf6e800193fc573a4e",
+  "results/E09_nested_positions/multitask_all/validation_predictions.npz": "5ca092e3b8bdc94140cfd96c023fc94c06d04aaf34c858daf4369c17ce39bab4",
+  "results/E09_nested_positions/multitask_all/test_predictions.npz": "497f6ac11a0203487aa203aae986468fc5f324839696f6abf9a1e043cece8d10"
+ },
+ "hardware": "Tesla T4",
+ "python": "3.13.16",
+ "torch": "2.11.0+cu130"
+}

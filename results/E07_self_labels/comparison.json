@@ -1,0 +1,210 @@
+{
+ "linked": {
+  "reference_errors": 408,
+  "self_vs_baseline": {
+   "errors": 436,
+   "fixed": 255,
+   "broken": 226,
+   "mcnemar_p_value": 0.20166260806431546
+  },
+  "self_vs_reference": {
+   "errors": 436,
+   "fixed": 171,
+   "broken": 199,
+   "mcnemar_p_value": 0.16032793875124227
+  },
+  "self_labelled_characters": 478,
+  "characters_without_nested_label": {
+   "reference": 140,
+   "self": 70
+  },
+  "detector_fires_on_own_character_mean": {
+   "reference": 0.3262212994689659,
+   "self": 0.9414797468583408
+  },
+  "zero_shot": {
+   "reference": {
+    "components_within_heldout": {
+     "top1": 0.636940547762191,
+     "top5": 0.7884101536406145,
+     "images": 5988
+    },
+    "components_within_all": {
+     "top1": 0.47344689378757515,
+     "top5": 0.6621576486305946,
+     "images": 5988
+    },
+    "components_within_all_on_seen": {
+     "top1": 0.8108340184525441,
+     "top5": 0.9107883438384946,
+     "images": 54735
+    }
+   },
+   "self": {
+    "components_within_heldout": {
+     "top1": 0.6905477621910487,
+     "top5": 0.8512024048096193,
+     "images": 5988
+    },
+    "components_within_all": {
+     "top1": 0.47778891115564465,
+     "top5": 0.6561456245824984,
+     "images": 5988
+    },
+    "components_within_all_on_seen": {
+     "top1": 0.8503334246825615,
+     "top5": 0.954106147803051,
+     "images": 54735
+    }
+   }
+  },
+  "self_label_f1_new_definition_mean": {
+   "reference": 0.7851811522563349,
+   "self": 0.858267908862678
+  },
+  "zero_shot_paired": {
+   "rank_within_heldout": {
+    "reference_top1": 0.636940547762191,
+    "self_top1": 0.6905477621910487,
+    "fixed": 682,
+    "broken": 361,
+    "mcnemar_p_value": 1.7172632589459035e-23,
+    "heldout_kanji_with_self_label": {
+     "kanji": 62,
+     "images": 1295,
+     "reference_top1": 0.7111969111969112,
+     "self_top1": 0.749034749034749
+    },
+    "heldout_kanji_without_self_label": {
+     "kanji": 238,
+     "images": 4693,
+     "reference_top1": 0.6164500319624974,
+     "self_top1": 0.6744086937992755
+    }
+   },
+   "rank_within_all": {
+    "reference_top1": 0.47344689378757515,
+    "self_top1": 0.47778891115564465,
+    "fixed": 592,
+    "broken": 566,
+    "mcnemar_p_value": 0.46256213666450924,
+    "heldout_kanji_with_self_label": {
+     "kanji": 62,
+     "images": 1295,
+     "reference_top1": 0.41544401544401544,
+     "self_top1": 0.4332046332046332
+    },
+    "heldout_kanji_without_self_label": {
+     "kanji": 238,
+     "images": 4693,
+     "reference_top1": 0.48945237587896867,
+     "self_top1": 0.4900916258256979
+    }
+   }
+  }
+ },
+ "shape": {
+  "reference_errors": 437,
+  "self_vs_baseline": {
+   "errors": 411,
+   "fixed": 241,
+   "broken": 187,
+   "mcnemar_p_value": 0.010328253889395587
+  },
+  "self_vs_reference": {
+   "errors": 411,
+   "fixed": 185,
+   "broken": 159,
+   "mcnemar_p_value": 0.1776018600472979
+  },
+  "self_labelled_characters": 471,
+  "characters_without_nested_label": {
+   "reference": 140,
+   "self": 72
+  },
+  "detector_fires_on_own_character_mean": {
+   "reference": 0.3180514211012889,
+   "self": 0.9511057372796572
+  },
+  "zero_shot": {
+   "reference": {
+    "components_within_heldout": {
+     "top1": 0.6362725450901804,
+     "top5": 0.7845691382765531,
+     "images": 5988
+    },
+    "components_within_all": {
+     "top1": 0.46760187040748163,
+     "top5": 0.6621576486305946,
+     "images": 5988
+    },
+    "components_within_all_on_seen": {
+     "top1": 0.8231478944002923,
+     "top5": 0.9233579976249201,
+     "images": 54735
+    }
+   },
+   "self": {
+    "components_within_heldout": {
+     "top1": 0.6935537742150969,
+     "top5": 0.8461923847695391,
+     "images": 5988
+    },
+    "components_within_all": {
+     "top1": 0.4953239812959252,
+     "top5": 0.6746826987307949,
+     "images": 5988
+    },
+    "components_within_all_on_seen": {
+     "top1": 0.863359824609482,
+     "top5": 0.9578149264638713,
+     "images": 54735
+    }
+   }
+  },
+  "self_label_f1_new_definition_mean": {
+   "reference": 0.7847789067500377,
+   "self": 0.8595818356665151
+  },
+  "zero_shot_paired": {
+   "rank_within_heldout": {
+    "reference_top1": 0.6362725450901804,
+    "self_top1": 0.6935537742150969,
+    "fixed": 592,
+    "broken": 249,
+    "mcnemar_p_value": 5.423204830980265e-33,
+    "heldout_kanji_with_self_label": {
+     "kanji": 62,
+     "images": 1295,
+     "reference_top1": 0.6694980694980694,
+     "self_top1": 0.7104247104247104
+    },
+    "heldout_kanji_without_self_label": {
+     "kanji": 238,
+     "images": 4693,
+     "reference_top1": 0.6271041977413169,
+     "self_top1": 0.6888983592584701
+    }
+   },
+   "rank_within_all": {
+    "reference_top1": 0.46760187040748163,
+    "self_top1": 0.4953239812959252,
+    "fixed": 561,
+    "broken": 395,
+    "mcnemar_p_value": 8.824480691602594e-08,
+    "heldout_kanji_with_self_label": {
+     "kanji": 62,
+     "images": 1295,
+     "reference_top1": 0.39536679536679536,
+     "self_top1": 0.42393822393822395
+    },
+    "heldout_kanji_without_self_label": {
+     "kanji": 238,
+     "images": 4693,
+     "reference_top1": 0.48753462603878117,
+     "self_top1": 0.5150223737481355
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "created": "2026-12-15T18:42:54",
+ "command": "scripts/rerank.py --source-dir results/E06_shape_labels --output-dir results/E06_shape_labels/rerank --targets data/component_targets_ruleB_shape.npz --samples-per-class 200",
+ "git_commit": null,
+ "code_version": "base commit 72d7099b (branch experiment-use-components-with-at-least-2-characters); uncommitted changes in src/ and scripts/: sha256 b324d7c0c89d8c37; packaged 2026-12-15 19:26:53",
+ "git_uncommitted_changes": null,
+ "inputs": {
+  "data/component_targets_ruleB_shape.npz": "278ba1b5e6083c28359c17115c854b7eb3a03d2c02e6c9ee6a91cf60fa3373a3",
+  "results/E06_shape_labels/multitask_all/validation_predictions.npz": "26fe9914d6129af1992d92257127a406f031e4577505e177b67706f6eb2d5081",
+  "results/E06_shape_labels/multitask_all/test_predictions.npz": "cd227913bdf05e0636c17fee4b8f1f53c7d9859c377da385a786ddb720939049"
+ },
+ "hardware": "Tesla T4",
+ "python": "3.13.16",
+ "torch": "2.11.0+cu130"
+}

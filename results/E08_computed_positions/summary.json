@@ -1,0 +1,313 @@
+{
+ "characters": 3036,
+ "parts": 14533,
+ "parts_by_level_and_kanjivg_position": [
+  {
+   "level": "nested",
+   "kanjivg_kind": "enclosing or other",
+   "parts": 161
+  },
+  {
+   "level": "nested",
+   "kanjivg_kind": "half",
+   "parts": 3236
+  },
+  {
+   "level": "nested",
+   "kanjivg_kind": "none",
+   "parts": 4997
+  },
+  {
+   "level": "top-level",
+   "kanjivg_kind": "enclosing or other",
+   "parts": 465
+  },
+  {
+   "level": "top-level",
+   "kanjivg_kind": "half",
+   "parts": 4803
+  },
+  {
+   "level": "top-level",
+   "kanjivg_kind": "none",
+   "parts": 871
+  }
+ ],
+ "agreement_where_kanjivg_names_a_half": {
+  "top-level, position refers to the whole character": {
+   "0.6": {
+    "parts": 4519,
+    "same": 0.9816331046691746,
+    "different": 0.004425757911042266,
+    "unclear": 0.013941137419783138
+   },
+   "0.7": {
+    "parts": 4519,
+    "same": 0.9240982518256251,
+    "different": 0.0011064394777605664,
+    "unclear": 0.0747953086966143
+   },
+   "0.8": {
+    "parts": 4519,
+    "same": 0.8041602124363797,
+    "different": 0.0002212878955521133,
+    "unclear": 0.19561849966806816
+   },
+   "0.9": {
+    "parts": 4519,
+    "same": 0.6691745961495906,
+    "different": 0.0002212878955521133,
+    "unclear": 0.3306041159548573
+   }
+  },
+  "top-level, position relative to a sub-group": {
+   "0.6": {
+    "parts": 284,
+    "same": 0.9084507042253521,
+    "different": 0.06690140845070422,
+    "unclear": 0.02464788732394366
+   },
+   "0.7": {
+    "parts": 284,
+    "same": 0.8626760563380281,
+    "different": 0.07394366197183098,
+    "unclear": 0.06338028169014084
+   },
+   "0.8": {
+    "parts": 284,
+    "same": 0.7887323943661971,
+    "different": 0.09859154929577464,
+    "unclear": 0.11267605633802817
+   },
+   "0.9": {
+    "parts": 284,
+    "same": 0.7112676056338029,
+    "different": 0.11619718309859155,
+    "unclear": 0.17253521126760563
+   }
+  },
+  "nested": {
+   "0.6": {
+    "parts": 3236,
+    "same": 0.8291100123609394,
+    "different": 0.15945611866501855,
+    "unclear": 0.011433868974042027
+   },
+   "0.7": {
+    "parts": 3236,
+    "same": 0.7805933250927071,
+    "different": 0.1857231149567367,
+    "unclear": 0.03368355995055624
+   },
+   "0.8": {
+    "parts": 3236,
+    "same": 0.7107540173053152,
+    "different": 0.1900494437577256,
+    "unclear": 0.0991965389369592
+   },
+   "0.9": {
+    "parts": 3236,
+    "same": 0.6440049443757726,
+    "different": 0.1792336217552534,
+    "unclear": 0.17676143386897405
+   }
+  }
+ },
+ "coverage_where_kanjivg_has_no_position": {
+  "top-level": {
+   "0.6": {
+    "parts": 871,
+    "computed_region_found": 0.9173363949483353,
+    "dominant_half_counts": {
+     "top": 270,
+     "bottom": 222,
+     "left": 178,
+     "right": 129
+    }
+   },
+   "0.7": {
+    "parts": 871,
+    "computed_region_found": 0.8094144661308841,
+    "dominant_half_counts": {
+     "top": 242,
+     "bottom": 199,
+     "left": 148,
+     "right": 116
+    }
+   },
+   "0.8": {
+    "parts": 871,
+    "computed_region_found": 0.695752009184845,
+    "dominant_half_counts": {
+     "top": 213,
+     "bottom": 161,
+     "left": 135,
+     "right": 97
+    }
+   },
+   "0.9": {
+    "parts": 871,
+    "computed_region_found": 0.5866819747416763,
+    "dominant_half_counts": {
+     "top": 185,
+     "left": 128,
+     "bottom": 123,
+     "right": 75
+    }
+   }
+  },
+  "nested": {
+   "0.6": {
+    "parts": 4997,
+    "computed_region_found": 0.9849909945967581,
+    "dominant_half_counts": {
+     "right": 1633,
+     "top": 1242,
+     "left": 1107,
+     "bottom": 940
+    }
+   },
+   "0.7": {
+    "parts": 4997,
+    "computed_region_found": 0.9401640984590754,
+    "dominant_half_counts": {
+     "right": 1565,
+     "top": 1182,
+     "left": 1062,
+     "bottom": 889
+    }
+   },
+   "0.8": {
+    "parts": 4997,
+    "computed_region_found": 0.8683209925955573,
+    "dominant_half_counts": {
+     "right": 1403,
+     "top": 1102,
+     "left": 1006,
+     "bottom": 828
+    }
+   },
+   "0.9": {
+    "parts": 4997,
+    "computed_region_found": 0.7790674404642786,
+    "dominant_half_counts": {
+     "right": 1152,
+     "top": 1025,
+     "left": 973,
+     "bottom": 743
+    }
+   }
+  }
+ },
+ "enclosing_positions": [
+  {
+   "kanjivg_position": "kamae",
+   "parts": 99,
+   "mean_width": 0.89,
+   "mean_height": 0.91,
+   "mean_dominant_share": 0.68
+  },
+  {
+   "kanjivg_position": "kamaec",
+   "parts": 14,
+   "mean_width": 0.53,
+   "mean_height": 0.6,
+   "mean_dominant_share": 0.85
+  },
+  {
+   "kanjivg_position": "middle",
+   "parts": 2,
+   "mean_width": 0.58,
+   "mean_height": 0.22,
+   "mean_dominant_share": 0.85
+  },
+  {
+   "kanjivg_position": "nyo",
+   "parts": 106,
+   "mean_width": 0.93,
+   "mean_height": 0.92,
+   "mean_dominant_share": 0.79
+  },
+  {
+   "kanjivg_position": "nyoc",
+   "parts": 99,
+   "mean_width": 0.58,
+   "mean_height": 0.8,
+   "mean_dominant_share": 0.85
+  },
+  {
+   "kanjivg_position": "tare",
+   "parts": 165,
+   "mean_width": 0.84,
+   "mean_height": 0.9,
+   "mean_dominant_share": 0.77
+  },
+  {
+   "kanjivg_position": "tarec",
+   "parts": 136,
+   "mean_width": 0.66,
+   "mean_height": 0.64,
+   "mean_dominant_share": 0.85
+  },
+  {
+   "kanjivg_position": "⿵A",
+   "parts": 1,
+   "mean_width": 1.0,
+   "mean_height": 1.0,
+   "mean_dominant_share": 0.68
+  },
+  {
+   "kanjivg_position": "⿵B",
+   "parts": 1,
+   "mean_width": 0.44,
+   "mean_height": 0.66,
+   "mean_dominant_share": 0.83
+  },
+  {
+   "kanjivg_position": "⿶1",
+   "parts": 1,
+   "mean_width": 1.0,
+   "mean_height": 0.65,
+   "mean_dominant_share": 0.53
+  },
+  {
+   "kanjivg_position": "⿶2",
+   "parts": 2,
+   "mean_width": 0.3,
+   "mean_height": 0.49,
+   "mean_dominant_share": 0.94
+  }
+ ],
+ "confusion_top_level_absolute_dominant_half": {
+  "bottom": {
+   "bottom": 656,
+   "left": 1,
+   "right": 1,
+   "top": 4
+  },
+  "left": {
+   "bottom": 17,
+   "left": 1607,
+   "right": 0,
+   "top": 2
+  },
+  "right": {
+   "bottom": 9,
+   "left": 0,
+   "right": 1524,
+   "top": 1
+  },
+  "top": {
+   "bottom": 2,
+   "left": 3,
+   "right": 6,
+   "top": 686
+  }
+ },
+ "heldout_characters": {
+  "with_a_relative_top_level_position": 35,
+  "of_them_where_kanjivg_half_holds_under_half_of_the_strokes": 1,
+  "with_a_top_level_part_without_position": 113,
+  "of_them_all_missing_positions_computable": 63
+ }
+}

@@ -1,0 +1,1 @@
+base commit 72d7099b (branch experiment-use-components-with-at-least-2-characters); uncommitted changes in src/ and scripts/: sha256 87f4b9f98efaf573; packaged 2026-12-01 23:06:41

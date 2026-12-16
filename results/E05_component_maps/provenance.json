@@ -1,0 +1,17 @@
+{
+ "created": "2026-12-01T22:13:20",
+ "command": "scripts/explain_components.py --results-dir results/E05_component_maps --images 3000 --gallery 40 --font /kaggle/input/datasets/alasol/kanji-data/NotoSansCJK-Regular.ttc --model e01_all /kaggle/input/datasets/alasol/kanji-data/e01_multitask_all.pt data/component_targets_df5.npz trained --model e04_all /kaggle/input/datasets/alasol/kanji-data/e04_multitask_all.pt data/component_targets_ruleB_regions.npz trained --model e04_heldout /kaggle/input/datasets/alasol/kanji-data/e04_heldout_multitask.pt data/component_targets_ruleB_regions.npz heldout",
+ "git_commit": null,
+ "code_version": "base commit 72d7099b (branch experiment-use-components-with-at-least-2-characters); uncommitted changes in src/ and scripts/: sha256 87f4b9f98efaf573; packaged 2026-12-01 23:06:41",
+ "git_uncommitted_changes": null,
+ "inputs": {
+  "/kaggle/input/datasets/alasol/kanji-data/e01_multitask_all.pt": "1285738fa71638577ed68fe7180a25c8d737a0370004f488fa51de08ee985df8",
+  "data/component_targets_df5.npz": "2d193bf2283ac5975dec00927daf8ba662978e4759ddf303a27754a0f4ece90f",
+  "/kaggle/input/datasets/alasol/kanji-data/e04_multitask_all.pt": "74e84123a8460d730aec6281fdfe6098848d4be3f9e8655a52017fc01eb6b0c5",
+  "data/component_targets_ruleB_regions.npz": "e3db7155e3d0ee974855740e162fc632a7e2cbd4a33d18ba2718b9bcfabe83a4",
+  "/kaggle/input/datasets/alasol/kanji-data/e04_heldout_multitask.pt": "b8828cbe9afb412d8ead2ec0df7e2a73ab129a78ae5c0c5c5185b59477e7bda1"
+ },
+ "hardware": "Tesla T4",
+ "python": "3.13.16",
+ "torch": "2.11.0+cu130"
+}
